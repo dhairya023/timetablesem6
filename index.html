@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Timetable</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a;
+    color: #e0e0e0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+/* ---------- DAY SELECTOR ---------- */
+.day-selector {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.day-btn {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #aaa;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.day-btn:hover {
+    background: #202020;
+    color: #fff;
+}
+
+.day-btn.active {
+    background: #4a9eff;
+    color: #000;
+    border-color: #4a9eff;
+}
+
+/* ---------- DAY BLOCK ---------- */
+.day {
+    display: none;
+    background: #151515;
+    border-radius: 8px;
+    border: 1px solid #222;
+    overflow: hidden;
+}
+
+.day.active-day {
+    display: block;
+}
+
+.day-header {
+    background: #1a1a1a;
+    padding: 15px 20px;
+    border-bottom: 2px solid #333;
+}
+
+.day-name {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #4a9eff;
+}
+
+/* ---------- SCHEDULE ---------- */
+.schedule {
+    padding: 20px;
+}
+
+.time-slot {
+    margin-bottom: 18px;
+    padding: 15px;
+    background: #1a1a1a;
+    border-left: 3px solid #4a9eff;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.time-slot:hover {
+    background: #202020;
+    transform: translateX(5px);
+}
+
+.time {
+    color: #4a9eff;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.subject {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.faculty {
+    color: #4a9eff;
+    margin-bottom: 4px;
+}
+
+.room {
+    color: #aaa;
+    font-size: 0.9em;
+}
+
+/* ---------- PRACTICALS ---------- */
+.practical-group {
+    margin-top: 10px;
+    padding-left: 15px;
+    border-left: 2px solid #333;
+}
+
+.batch {
+    background: #121212;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.batch-name {
+    color: #ffa500;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px) {
+    .schedule {
+        padding: 15px;
+    }
+    .time-slot {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>WEEKLY TIMETABLE</h1>
+
+<div class="day-selector">
+    <button class="day-btn active" data-day="MONDAY">Monday</button>
+    <button class="day-btn" data-day="TUESDAY">Tuesday</button>
+    <button class="day-btn" data-day="WEDNESDAY">Wednesday</button>
+    <button class="day-btn" data-day="THURSDAY">Thursday</button>
+    <button class="day-btn" data-day="FRIDAY">Friday</button>
+</div>
+
+<!-- MONDAY -->
+<div class="day active-day">
+<div class="day-header"><div class="day-name">MONDAY</div></div>
+<div class="schedule">
+<div class="time-slot">
+<div class="time">10:00 AM – 11:00 AM</div>
+<div class="subject">CDC Training</div>
+<div class="faculty">CD Cell Trainer</div>
+<div class="room">E313</div>
+</div>
+
+<div class="time-slot">
+<div class="time">11:00 AM – 01:00 PM</div>
+<div class="subject">PRACTICALS</div>
+<div class="practical-group">
+<div class="batch"><span class="batch-name">H10</span>Embedded Systems Lab – Gunjan Thakur (E214)</div>
+<div class="batch"><span class="batch-name">H11</span>AI Systems Lab – Manish Mandloi (E212)</div>
+<div class="batch"><span class="batch-name">H12</span>CCN Lab – Anand Singh (E212-3)</div>
+</div>
+</div>
+
+<div class="time-slot">
+<div class="time">02:00 PM – 03:00 PM</div>
+<div class="subject">AI Systems</div>
+<div class="faculty">Manish Mandloi</div>
+<div class="room">F303</div>
+</div>
+
+<div class="time-slot">
+<div class="time">03:00 PM – 04:00 PM</div>
+<div class="subject">Cloud Architecture & Services</div>
+<div class="faculty">Deepak Sharma</div>
+<div class="room">F303</div>
+</div>
+</div>
+</div>
+
+<!-- TUESDAY -->
+<div class="day">
+<div class="day-header"><div class="day-name">TUESDAY</div></div>
+<div class="schedule">
+<div class="time-slot"><div class="time">09:00 – 10:00</div><div class="subject">Embedded Systems</div><div class="faculty">Gunjan Thakur</div><div class="room">F303</div></div>
+<div class="time-slot"><div class="time">10:00 – 11:00</div><div class="subject">CCN</div><div class="faculty">Anand Singh</div><div class="room">F303</div></div>
+<div class="time-slot"><div class="time">11:00 – 01:00</div><div class="subject">PRACTICALS</div></div>
+<div class="time-slot"><div class="time">03:00 – 04:00</div><div class="subject">Cloud Architecture</div><div class="faculty">Deepak Sharma</div></div>
+<div class="time-slot"><div class="time">04:00 – 05:00</div><div class="subject">CDC Training</div></div>
+<div class="time-slot"><div class="time">05:00 – 06:00</div><div class="subject">Machine Learning</div></div>
+</div>
+</div>
+
+<!-- WEDNESDAY -->
+<div class="day">
+<div class="day-header"><div class="day-name">WEDNESDAY</div></div>
+<div class="schedule">
+<div class="time-slot"><div class="time">09:00 – 11:00</div><div class="subject">ML Lab (All Batches)</div></div>
+<div class="time-slot"><div class="time">03:00 – 04:00</div><div class="subject">CCN</div></div>
+<div class="time-slot"><div class="time">04:00 – 05:00</div><div class="subject">AI Systems</div></div>
+<div class="time-slot"><div class="time">05:00 – 06:00</div><div class="subject">Industry 4.0</div></div>
+</div>
+</div>
+
+<!-- THURSDAY -->
+<div class="day">
+<div class="day-header"><div class="day-name">THURSDAY</div></div>
+<div class="schedule">
+<div class="time-slot"><div class="time">09:00 – 10:00</div><div class="subject">Machine Learning</div></div>
+<div class="time-slot"><div class="time">10:00 – 11:00</div><div class="subject">AI Systems</div></div>
+<div class="time-slot"><div class="time">02:00 – 03:00</div><div class="subject">Web Technology</div></div>
+<div class="time-slot"><div class="time">03:00 – 04:00</div><div class="subject">CCN</div></div>
+<div class="time-slot"><div class="time">04:00 – 05:00</div><div class="subject">Embedded Systems</div></div>
+<div class="time-slot"><div class="time">05:00 – 06:00</div><div class="subject">Industry 4.0</div></div>
+</div>
+</div>
+
+<!-- FRIDAY -->
+<div class="day">
+<div class="day-header"><div class="day-name">FRIDAY</div></div>
+<div class="schedule">
+<div class="time-slot"><div class="time">09:00 – 11:00</div><div class="subject">Web Tech Lab</div></div>
+<div class="time-slot"><div class="time">11:00 – 12:00</div><div class="subject">Embedded Systems</div></div>
+<div class="time-slot"><div class="time">12:00 – 01:00</div><div class="subject">Web Technology</div></div>
+<div class="time-slot"><div class="time">02:00 – 04:00</div><div class="subject">Industry 4.0 Lab</div></div>
+</div>
+</div>
+
+</div>
+
+<script>
+const buttons = document.querySelectorAll('.day-btn');
+const days = document.querySelectorAll('.day');
+
+buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        days.forEach(day => {
+            const name = day.querySelector('.day-name').innerText;
+            day.classList.toggle('active-day', name === btn.dataset.day);
+        });
+    });
+});
+</script>
+
+</body>
+</html>
